@@ -1,1 +1,9 @@
 *.txt
+backend/.env
+backend/.env.*
+!backend/.env.example
+apikeys.txt
+backend/venv/
+backend/uploads/
+__pycache__/
+*.pyc
