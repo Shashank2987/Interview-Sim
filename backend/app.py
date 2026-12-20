@@ -13,7 +13,7 @@ CORS(app, origins=["http://localhost:5173"])
 # (Health Check, return 200 HTTP)
 def home():
     return {
-        "message": "AI Interview Platform API running"
+        "message": "Platform API running"
     }
 
 
