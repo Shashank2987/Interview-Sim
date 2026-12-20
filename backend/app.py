@@ -1,4 +1,4 @@
-
+from services.interview_engine import start_interview
 from flask import Flask, request, jsonify
 from flask_cors import CORS
 
@@ -49,6 +49,62 @@ def test_ai():
         return jsonify({
             "success": False,
             "error": "AI service request failed"
+        }), 500
+
+@app.route("/api/interview/start", methods=["POST"])
+def create_interview():
+
+    data = request.get_json(silent=True) or {}
+
+    required_fields = [
+        "role",
+        "experience",
+        "difficulty",
+        "interview_type",
+        "total_questions"
+    ]
+
+    for field in required_fields:
+        if field not in data:
+            return jsonify({
+                "error": f"{field} is required"
+            }), 400
+
+    if not all(
+        isinstance(data[field], str) and data[field].strip()
+        for field in required_fields[:4]
+    ):
+        return jsonify({
+            "error": "Configuration values must be non-empty strings"
+        }), 400
+
+    count = data["total_questions"]
+
+    if type(count) is not int or not 1 <= count <= 15:
+        return jsonify({
+            "error": "Question count must be between 1 and 15"
+        }), 400
+
+    try:
+        interview = start_interview(
+            role=data["role"].strip(),
+            experience=data["experience"].strip(),
+            difficulty=data["difficulty"].strip(),
+            interview_type=data["interview_type"].strip(),
+            total_questions=count
+        )
+
+        return jsonify({
+            "success": True,
+            "interview": interview
+        })
+
+    except Exception:
+        app.logger.exception("Interview generation failed")
+
+        return jsonify({
+            "success": False,
+            "error": "Could not generate interview"
         }), 500
 
 
