@@ -129,3 +129,15 @@ if __name__ == "__main__":
     app.run(debug=True, port=5000)
 
 
+print("APP FILE EXECUTED")
+
+with app.app_context():
+    print("ENTERED DATABASE TEST")
+
+    try:
+        connection = db.engine.connect()
+        print("MYSQL CONNECTED SUCCESSFULLY!")
+        connection.close()
+
+    except Exception as e:
+        print("MYSQL CONNECTION FAILED:", repr(e))
