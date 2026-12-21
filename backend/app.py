@@ -1,3 +1,6 @@
+import os
+from dotenv import load_dotenv
+from extensions import db
 from services.interview_engine import start_interview
 from flask import Flask, request, jsonify
 from flask_cors import CORS
