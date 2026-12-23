@@ -1,3 +1,4 @@
+from routes.auth_routes import auth_bp
 import os
 from dotenv import load_dotenv
 from extensions import db
@@ -24,7 +25,7 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 db.init_app(app)
 import models
 CORS(app, origins=["http://localhost:5173"])
-
+app.register_blueprint(auth_bp, url_prefix="/api/auth")
 
 @app.route("/")
 # (Health Check, return 200 HTTP)
