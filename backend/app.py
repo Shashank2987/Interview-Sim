@@ -22,7 +22,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = (
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
-
+import models
 CORS(app, origins=["http://localhost:5173"])
 
 
