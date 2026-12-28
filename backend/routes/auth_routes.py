@@ -4,6 +4,7 @@ from models import User
 from werkzeug.security import generate_password_hash
 from werkzeug.security import check_password_hash
 from flask_jwt_extended import create_access_token
+from flask_jwt_extended import jwt_required, get_jwt_identity
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -80,6 +81,29 @@ def login():
         "success": True,
         "message": "Login successful",
         "access_token": access_token,
+        "user": {
+            "id": user.id,
+            "name": user.name,
+            "email": user.email
+        }
+    }), 200
+
+@auth_bp.route("/me", methods=["GET"])
+@jwt_required()
+def get_current_user():
+
+    user_id = get_jwt_identity()
+
+    user = db.session.get(User, int(user_id))
+
+    if not user:
+        return jsonify({
+            "success": False,
+            "message": "User not found"
+        }), 404
+
+    return jsonify({
+        "success": True,
         "user": {
             "id": user.id,
             "name": user.name,
