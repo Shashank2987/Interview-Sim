@@ -1,9 +1,9 @@
+
 import requests
 
-url = "http://127.0.0.1:5000/api/auth/register"
+url = "http://127.0.0.1:5000/api/auth/login"
 
 data = {
-    "name": "Rahul",
     "email": "rahul@example.com",
     "password": "Rahul@123"
 }
