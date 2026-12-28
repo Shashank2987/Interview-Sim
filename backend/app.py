@@ -5,12 +5,15 @@ from extensions import db
 from services.interview_engine import start_interview
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-
+from flask_jwt_extended import JWTManager
 from services.ai_service import generate_response
 
 app = Flask(__name__)
 
 load_dotenv()
+
+app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY")
+jwt = JWTManager(app)
 
 app.config["SQLALCHEMY_DATABASE_URI"] = (
     f"mysql+pymysql://{os.getenv('DB_USER')}:"
