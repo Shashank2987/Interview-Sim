@@ -5,6 +5,8 @@ from werkzeug.security import generate_password_hash
 from werkzeug.security import check_password_hash
 from flask_jwt_extended import create_access_token
 from flask_jwt_extended import jwt_required, get_jwt_identity
+from flask_jwt_extended import get_jwt     
+from models import User, TokenBlocklist
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -109,4 +111,21 @@ def get_current_user():
             "name": user.name,
             "email": user.email
         }
+    }), 200
+
+@auth_bp.route("/logout", methods=["POST"])
+@jwt_required()
+def logout():
+
+    jwt_data = get_jwt()
+    jti = jwt_data["jti"]
+
+    revoked_token = TokenBlocklist(jti=jti)
+
+    db.session.add(revoked_token)
+    db.session.commit()
+
+    return jsonify({
+        "success": True,
+        "message": "Successfully logged out"
     }), 200

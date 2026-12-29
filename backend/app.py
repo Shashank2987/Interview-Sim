@@ -8,12 +8,15 @@ from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from services.ai_service import generate_response
 from models import TokenBlocklist
+from datetime import timedelta
 
 app = Flask(__name__)
 
 load_dotenv()
 
 app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY")
+app.config["JWT_ACCESS_TOKEN_EXPIRES"] = timedelta(hours=1)
+
 jwt = JWTManager(app)
 @jwt.token_in_blocklist_loader
 def check_if_token_revoked(jwt_header, jwt_payload):
