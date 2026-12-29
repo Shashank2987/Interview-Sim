@@ -7,6 +7,7 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from services.ai_service import generate_response
+from models import TokenBlocklist
 
 app = Flask(__name__)
 
@@ -14,6 +15,14 @@ load_dotenv()
 
 app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY")
 jwt = JWTManager(app)
+@jwt.token_in_blocklist_loader
+def check_if_token_revoked(jwt_header, jwt_payload):
+    jti = jwt_payload["jti"]
+
+    token = TokenBlocklist.query.filter_by(jti=jti).first()
+
+    return token is not None
+
 
 app.config["SQLALCHEMY_DATABASE_URI"] = (
     f"mysql+pymysql://{os.getenv('DB_USER')}:"
